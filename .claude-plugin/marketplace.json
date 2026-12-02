@@ -1,0 +1,5 @@
+{
+  "name": "collab-local",
+  "owner": { "name": "Ahmed Haredy" },
+  "plugins": [{ "name": "collab-plugin", "source": "./" }]
+}

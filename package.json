@@ -1,0 +1,48 @@
+{
+  "name": "collab-agent",
+  "version": "0.1.0",
+  "description": "Multi-Agent Collaboration Platform over MCP: landscape-aware discovery, human consent, end-to-end encrypted Main-Agent-to-Main-Agent collaboration",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "collab-agent": "dist/agent/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "relay:dev": "node dist/relay/node.js",
+    "relay:deploy": "npx wrangler deploy",
+    "prepare": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@napi-rs/keyring": "^1.2.0",
+    "hono": "^4.13.23",
+    "libsodium-wrappers": "^0.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "hooks",
+    "scripts",
+    "docs",
+    ".claude-plugin",
+    ".mcp.json",
+    "README.md",
+    "PLAN.md",
+    "wrangler.example.toml",
+    "src"
+  ]
+}

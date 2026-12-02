@@ -1,0 +1,12 @@
+name = "collab-relay"
+main = "src/relay/worker.ts"
+compatibility_date = "2026-10-01"
+
+# Create the database once with:  npx wrangler d1 create collab-relay
+# then paste the returned database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "collab-relay"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Set the organisation-creation secret with:  npx wrangler secret put ORG_CREATION_TOKEN

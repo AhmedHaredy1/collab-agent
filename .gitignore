@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.wrangler/
+*.log
+.env
+.dev.vars
+
+# Personal deployment and secrets: never commit
+wrangler.toml
+MY-DEPLOYMENT.md
+operator-token.txt
+*.tgz
+share/
+SESSION_HISTORY.md
+SESSION_COMPACT.md
+relay.db*

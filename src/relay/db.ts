@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ahmed Haredy. Part of Collab Agent: https://github.com/AhmedHaredy1/collab-agent
 // Storage abstraction for the relay. Both backends are SQLite dialects (Cloudflare D1 in
 // production, node:sqlite for self-hosting and tests), so the same SQL runs on each.
 

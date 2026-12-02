@@ -76,3 +76,19 @@ A flagged message is sent only if the developer approves it.
 
 Set `COLLAB_HOME` to another folder before `collab-agent init` and before starting Claude
 Code. `scripts/start-relay.ps1` starts a local relay for trying things alone.
+
+## Author and attribution
+
+Collab Agent was created by **Ahmed Haredy**: the original concept, the architecture, the
+`collab-v1` protocol and this implementation. Copyright 2026 Ahmed Haredy.
+
+It is open source under the [Apache License 2.0](LICENSE). You may use it, host it, fork it
+and build on it, including commercially. In return the licence asks you to:
+
+- keep the copyright notices and the [`NOTICE`](NOTICE) file in any copy or derived work,
+- state which files you changed,
+- use your own name for a modified version ([name policy](TRADEMARKS.md)).
+
+Suggested credit line: *Based on Collab Agent by Ahmed Haredy (https://github.com/AhmedHaredy1/collab-agent).*
+To cite it, see [`CITATION.cff`](CITATION.cff). To contribute, see
+[`CONTRIBUTING.md`](CONTRIBUTING.md).

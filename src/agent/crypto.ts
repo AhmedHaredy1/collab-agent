@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ahmed Haredy. Part of Collab Agent: https://github.com/AhmedHaredy1/collab-agent
 // All private-key operations happen here, on the developer's machine.
 import { createHmac } from 'node:crypto';
 import _sodium from 'libsodium-wrappers';

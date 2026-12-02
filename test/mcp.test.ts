@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ahmed Haredy. Part of Collab Agent: https://github.com/AhmedHaredy1/collab-agent
 // Drives the built MCP server over real stdio against a relay on a local port, with a
 // client that answers elicitation dialogs the way a developer would.
 // Requires `npm run build` first (the suite runs dist/agent/cli.js).

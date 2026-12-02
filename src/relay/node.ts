@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ahmed Haredy. Part of Collab Agent: https://github.com/AhmedHaredy1/collab-agent
 // Self-hosted / local entry point: the same relay on Node with a SQLite file.
 //   RELAY_PORT=8787 RELAY_DB=./relay.db ORG_CREATION_TOKEN=... node dist/relay/node.js
 import { serve } from '@hono/node-server';

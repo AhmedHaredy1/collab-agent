@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ahmed Haredy. Part of Collab Agent: https://github.com/AhmedHaredy1/collab-agent
 // Cloudflare Workers entry point. Deploy with `npx wrangler deploy` (see wrangler.toml).
 import type { D1Database } from '@cloudflare/workers-types';
 import { createRelay } from './app.js';

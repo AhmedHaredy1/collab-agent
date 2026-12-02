@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Ahmed Haredy. Part of Collab Agent: https://github.com/AhmedHaredy1/collab-agent
 # Starts the local relay with a persistent database under %USERPROFILE%\.collab-relay.
 # The organisation-creation token is generated once and kept in token.txt beside the database.
 param([int]$Port = 8787, [string]$BindHost = '127.0.0.1')

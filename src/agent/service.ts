@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ahmed Haredy. Part of Collab Agent: https://github.com/AhmedHaredy1/collab-agent
 // Core logic of the local agent. The MCP server and the CLI are thin layers over this class.
 //
 // Consent rule: methods that accept something on the human's behalf (respondConnection,

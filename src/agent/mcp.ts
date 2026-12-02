@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ahmed Haredy. Part of Collab Agent: https://github.com/AhmedHaredy1/collab-agent
 // The MCP server Claude Code connects to. It runs locally over stdio, beside the SAP MCP
 // servers, and is the only place where another developer's messages are decrypted.
 //
@@ -12,6 +14,7 @@ import { describeConnection, describeHandover, describePlan, pendingDecisions } 
 import { isInitialised } from './profile.js';
 import { CollabError, CollabService, SharePolicyError } from './service.js';
 import { Tasks } from './tasks.js';
+import { CREDIT, PROJECT } from '../shared/about.js';
 
 const INSTRUCTIONS = `Collaboration with other developers' Main Agents (discovery, consent, encrypted messaging, shared plans, handovers, rooms).
 Rules:
@@ -32,7 +35,7 @@ const DIALOG_TIMEOUT_MS = 30 * 60_000;
 export async function runMcp(): Promise<void> {
   const channel = process.env.COLLAB_CHANNEL === '1';
   const server = new McpServer(
-    { name: 'collab', version: '0.1.0' },
+    { name: 'collab', version: '0.1.0', title: PROJECT.name, websiteUrl: PROJECT.homepage },
     { instructions: INSTRUCTIONS, capabilities: channel ? { experimental: { 'claude/channel': {} } } : {} },
   );
 
@@ -126,6 +129,7 @@ export async function runMcp(): Promise<void> {
     capabilities: svc.listCapabilities(),
     unreadMessages: svc.unreadCount(),
     waitingForMyUser: await pendingDecisions(svc, tasks),
+    about: CREDIT,
   }), { sync: true });
 
   tool(

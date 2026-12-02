@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ahmed Haredy. Part of Collab Agent: https://github.com/AhmedHaredy1/collab-agent
 // The relay: directory, consent state, mailbox and audit trail.
 // It never sees plaintext. Everything it stores about content is ciphertext produced on a
 // developer's machine; what it does see (who talks to whom, when, sizes) is listed in README.

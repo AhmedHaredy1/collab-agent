@@ -1,5 +1,12 @@
 {
   "name": "collab-plugin",
   "version": "0.1.0",
-  "description": "Collaborate with other developers' Main Agents: landscape-aware discovery, human consent, end-to-end encrypted messaging, shared plans, handovers and rooms."
+  "description": "Collaborate with other developers' Main Agents: landscape-aware discovery, human consent, end-to-end encrypted messaging, shared plans, handovers and rooms.",
+  "author": {
+    "name": "Ahmed Haredy",
+    "url": "https://github.com/AhmedHaredy1"
+  },
+  "homepage": "https://github.com/AhmedHaredy1/collab-agent",
+  "repository": "https://github.com/AhmedHaredy1/collab-agent",
+  "license": "Apache-2.0"
 }

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ahmed Haredy. Part of Collab Agent: https://github.com/AhmedHaredy1/collab-agent
 // Everything that is waiting for this developer's own decision, in one place.
 // Used by the overview tool, the session hook and the CLI.
 import type { CollabService } from './service.js';

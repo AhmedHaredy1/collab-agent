@@ -2,6 +2,19 @@
   "name": "collab-agent",
   "version": "0.1.0",
   "description": "Multi-Agent Collaboration Platform over MCP: landscape-aware discovery, human consent, end-to-end encrypted Main-Agent-to-Main-Agent collaboration",
+  "author": {
+    "name": "Ahmed Haredy",
+    "url": "https://github.com/AhmedHaredy1"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/AhmedHaredy1/collab-agent#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AhmedHaredy1/collab-agent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AhmedHaredy1/collab-agent/issues"
+  },
   "type": "module",
   "private": true,
   "engines": {
@@ -43,6 +56,12 @@
     "README.md",
     "PLAN.md",
     "wrangler.example.toml",
-    "src"
+    "src",
+    "LICENSE",
+    "NOTICE",
+    "AUTHORS.md",
+    "CITATION.cff",
+    "CONTRIBUTING.md",
+    "TRADEMARKS.md"
   ]
 }

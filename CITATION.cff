@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use or build on this software, please credit it as below."
+title: "Collab Agent: Multi-Agent Collaboration Platform over MCP"
+type: software
+authors:
+  - given-names: Ahmed
+    family-names: Haredy
+version: 0.1.0
+date-released: 2026-12-02
+license: Apache-2.0
+repository-code: "https://github.com/AhmedHaredy1/collab-agent"
+abstract: >-
+  Lets developers who each use their own Claude Code account collaborate through their
+  Main Agents: landscape-aware discovery, human consent, end-to-end encrypted messaging,
+  shared plans, task handovers and rooms.
+keywords: [mcp, multi-agent, claude-code, sap, end-to-end-encryption]

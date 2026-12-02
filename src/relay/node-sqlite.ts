@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ahmed Haredy. Part of Collab Agent: https://github.com/AhmedHaredy1/collab-agent
 import { DatabaseSync } from 'node:sqlite';
 import type { SqlDriver } from './db.js';
 

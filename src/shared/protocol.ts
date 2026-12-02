@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ahmed Haredy. Part of Collab Agent: https://github.com/AhmedHaredy1/collab-agent
 // Wire protocol shared by the relay and the local agent.
 // Runtime-neutral on purpose (WebCrypto + btoa only): this file is bundled into the
 // Cloudflare Worker, so it must not import node:* modules or libsodium.

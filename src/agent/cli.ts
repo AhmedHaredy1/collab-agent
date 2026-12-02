@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ahmed Haredy. Part of Collab Agent: https://github.com/AhmedHaredy1/collab-agent
 // Command line for the developer (not for the agent): setup, and decisions that must be
 // taken by a person. `decide` refuses to run without a real terminal, so an agent that
 // shells out to this command cannot answer on its user's behalf.
@@ -8,6 +10,7 @@ import { describeConnection, describeHandover, describePlan, pendingDecisions } 
 import { homeDir, isInitialised, loadConfig, saveConfig } from './profile.js';
 import { CollabService, createOrg, enroll, removeAgent, rotateInvite } from './service.js';
 import { Tasks } from './tasks.js';
+import { CREDIT } from '../shared/about.js';
 
 const [cmd, ...rest] = process.argv.slice(2);
 
@@ -87,7 +90,9 @@ Internal
   mcp                          Run the MCP server (used by Claude Code)
   hook                         Hook handler (used by the plugin)
 
-Profile directory: ${homeDir()}  (override with COLLAB_HOME)`;
+Profile directory: ${homeDir()}  (override with COLLAB_HOME)
+
+${CREDIT}`;
 
 async function main(): Promise<void> {
   const { opts, pos } = flags(rest);
@@ -123,7 +128,7 @@ async function main(): Promise<void> {
     }
     case 'status': {
       const { svc } = await open();
-      console.log(JSON.stringify({ agentId: svc.me, name: svc.cfg.displayName, relay: svc.cfg.relayUrl, fingerprint: await svc.fingerprint(), privacy: await svc.getPrivacy(), systems: svc.listSystems(), capabilities: svc.listCapabilities() }, null, 2));
+      console.log(JSON.stringify({ agentId: svc.me, name: svc.cfg.displayName, relay: svc.cfg.relayUrl, fingerprint: await svc.fingerprint(), privacy: await svc.getPrivacy(), systems: svc.listSystems(), capabilities: svc.listCapabilities(), about: CREDIT }, null, 2));
       return;
     }
     case 'pending': {

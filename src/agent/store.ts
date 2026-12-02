@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ahmed Haredy. Part of Collab Agent: https://github.com/AhmedHaredy1/collab-agent
 // Local state. Plaintext lives only here, on the developer's own disk.
 import { DatabaseSync } from 'node:sqlite';
 import { join } from 'node:path';

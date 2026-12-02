@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ahmed Haredy. Part of Collab Agent: https://github.com/AhmedHaredy1/collab-agent
 import { beforeAll, describe, expect, it } from 'vitest';
 import { envelopeSigningString, randomId } from '../src/shared/protocol.js';
 import * as cx from '../src/agent/crypto.js';

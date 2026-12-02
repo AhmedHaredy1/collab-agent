@@ -1,0 +1,380 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 | Copyright 2026 Ahmed Haredy. Part of Collab Agent: https://github.com/AhmedHaredy1/collab-agent -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Collab Agent — demo</title>
+<style>
+  :root { --bg:#0b1220; --panel:#131c2e; --line:#26334d; --text:#e6edf7; --mute:#93a3bd;
+          --ahmed:#2dd4bf; --ali:#fbbf24; --relay:#a78bfa; --ok:#4ade80; --bad:#f87171; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text);
+              font-family:"Segoe UI",Arial,sans-serif; }
+  .scene { position:absolute; inset:0; opacity:0; visibility:hidden; }
+  .abs { position:absolute; }
+  h1 { font-size:104px; font-weight:700; letter-spacing:-2px; }
+  h2 { position:absolute; left:90px; top:54px; font-size:52px; font-weight:650; }
+  h2 small { display:block; font-size:26px; color:var(--mute); font-weight:400; margin-top:6px; }
+  .cap { position:absolute; left:140px; right:140px; top:925px; height:110px; display:flex; align-items:center;
+         justify-content:center; text-align:center; font-size:35px; line-height:1.3; color:#fff; }
+  .cap b { color:var(--ahmed); font-weight:600; }
+  .win { position:absolute; background:var(--panel); border:2px solid var(--line); border-radius:16px; overflow:hidden; }
+  .win .bar { height:50px; background:#0f1727; border-bottom:2px solid var(--line); display:flex; align-items:center;
+              padding:0 18px; gap:9px; font-size:22px; color:var(--mute); }
+  .win .bar i { width:13px; height:13px; border-radius:50%; background:#3a4763; }
+  .win .bar span { margin-left:10px; }
+  .win .body { padding:22px 26px; font-family:Consolas,"Courier New",monospace; font-size:25px; line-height:1.5; }
+  .win.ahmed { border-color:rgba(45,212,191,.55); } .win.ahmed .bar span { color:var(--ahmed); }
+  .win.ali { border-color:rgba(251,191,36,.55); } .win.ali .bar span { color:var(--ali); }
+  .prompt { color:#fff; } .prompt::before { content:"> "; color:var(--mute); }
+  .out { color:var(--mute); } .ok { color:var(--ok); } .bad { color:var(--bad); }
+  .a { color:var(--ahmed); } .b { color:var(--ali); } .r { color:var(--relay); }
+  .card { position:absolute; background:var(--panel); border:2px solid var(--line); border-radius:18px; padding:26px 30px; }
+  .card h3 { font-size:34px; margin-bottom:12px; }
+  .card p, .card li { font-size:26px; line-height:1.5; color:#c9d5e8; list-style:none; }
+  .chip { display:inline-block; padding:6px 16px; border-radius:999px; border:2px solid var(--line); font-size:23px;
+          color:var(--mute); margin:5px 8px 5px 0; background:#0f1727; }
+  .chip.on { border-color:var(--ok); color:var(--ok); }
+  .dialog { position:absolute; background:#18233a; border:2px solid #4b5d85; border-radius:16px; padding:26px 30px;
+            box-shadow:0 24px 70px rgba(0,0,0,.55); }
+  .dialog .ttl { font-size:22px; color:var(--mute); text-transform:uppercase; letter-spacing:2px; margin-bottom:12px; }
+  .dialog p { font-size:24.5px; line-height:1.45; margin-bottom:7px; color:#dbe5f5; }
+  .dialog p.dim { color:var(--mute); }
+  .btns { margin-top:14px; display:flex; gap:16px; }
+  .btn { padding:10px 30px; border-radius:10px; border:2px solid #4b5d85; font-size:25px; color:var(--mute); }
+  .btn.on { background:var(--ok); border-color:var(--ok); color:#06240f; font-weight:700; }
+  .relaybox { position:absolute; border:2px dashed rgba(167,139,250,.7); border-radius:18px; background:#151a33;
+              text-align:center; padding:20px 14px; }
+  .relaybox h3 { color:var(--relay); font-size:30px; margin-bottom:8px; }
+  .relaybox p { font-size:21px; color:var(--mute); line-height:1.4; }
+  .relaybox code { display:block; font-family:Consolas,monospace; font-size:20px; color:#7c88a8; margin-top:8px; word-break:break-all; }
+  .pkt { position:absolute; width:150px; height:46px; margin:-23px 0 0 -75px; border-radius:23px; background:var(--relay);
+         color:#140b33; font:700 21px Consolas,monospace; display:flex; align-items:center; justify-content:center; opacity:0; }
+  table { border-collapse:collapse; width:100%; font-family:"Segoe UI",sans-serif; }
+  td,th { text-align:left; padding:13px 16px; font-size:25px; border-bottom:1px solid var(--line); }
+  th { color:var(--mute); font-weight:500; font-size:21px; text-transform:uppercase; letter-spacing:1.5px; }
+  .tag { padding:4px 14px; border-radius:8px; font-size:21px; font-weight:600; }
+  .tag.g { background:rgba(74,222,128,.16); color:var(--ok); } .tag.y { background:rgba(251,191,36,.16); color:var(--ali); }
+  .tag.v { background:rgba(167,139,250,.18); color:var(--relay); } .tag.x { background:rgba(147,163,189,.14); color:var(--mute); }
+  .node { position:absolute; border:2px solid var(--line); background:#0f1727; border-radius:12px; padding:10px 16px;
+          font-size:23px; text-align:center; }
+  .strike { text-decoration:line-through; text-decoration-color:var(--bad); color:var(--mute); }
+  #bar { position:absolute; left:0; bottom:0; height:6px; background:var(--ahmed); width:0; }
+</style>
+</head>
+<body>
+
+<!-- 1 Title -->
+<div class="scene" data-dur="7500" data-base="6500">
+  <div class="abs" style="left:0;right:0;top:300px;text-align:center" data-at="200"><h1>Collab Agent</h1></div>
+  <div class="abs" style="left:0;right:0;top:455px;text-align:center;font-size:44px;color:#c9d5e8" data-at="900">
+    Your Claude Code agents, working together.<br>Without sharing accounts, files or credentials.</div>
+  <div class="abs" style="left:0;right:0;top:660px;text-align:center;font-size:34px" data-at="2200">
+    A demo with <span class="a">Ahmed</span> and <span class="b">Ali</span></div>
+  <div class="abs" style="left:0;right:0;top:740px;text-align:center;font-size:26px;color:var(--mute)" data-at="2800">
+    Multi-agent collaboration over MCP · SAP landscape-aware</div>
+</div>
+
+<!-- 2 Problem -->
+<div class="scene" data-dur="17500" data-base="10000">
+  <h2>Two developers, two separate setups</h2>
+  <div class="card" style="left:90px;top:190px;width:600px;height:300px;border-color:rgba(45,212,191,.55)" data-at="400">
+    <h3 class="a">Ahmed</h3>
+    <ul><li>Own Claude Code account</li><li>Own conversations and files</li><li>Own subagents</li>
+    <li>SAP MCP: DEV 100, QAS 200</li></ul>
+  </div>
+  <div class="card" style="left:1230px;top:190px;width:600px;height:300px;border-color:rgba(251,191,36,.55)" data-at="900">
+    <h3 class="b">Ali</h3>
+    <ul><li>Own Claude Code account</li><li>Own conversations and files</li><li>Own subagents</li>
+    <li>SAP MCP: DEV 100, QAS 200</li></ul>
+  </div>
+  <div class="abs" style="left:720px;top:230px;width:480px;text-align:center;font-size:36px;font-weight:600" data-at="2000">
+    Same enhancement.<br>How do their agents work together?</div>
+  <div class="abs" style="left:720px;top:400px;width:480px;text-align:center;font-size:29px;line-height:1.9">
+    <div data-at="3600"><span class="bad">✗</span> <span class="strike">Share one Claude account</span></div>
+    <div data-at="4400"><span class="bad">✗</span> <span class="strike">Copy-paste between chats</span></div>
+    <div data-at="5200"><span class="bad">✗</span> <span class="strike">Hand over SAP credentials</span></div>
+  </div>
+  <div class="cap" data-at="6300">Each developer keeps everything. Only their <b>&nbsp;Main Agents&nbsp;</b> talk, and only after both people agree.</div>
+</div>
+
+<!-- 3 Architecture -->
+<div class="scene" data-dur="18000" data-base="12500">
+  <h2>How it fits together</h2>
+  <div class="card" style="left:90px;top:180px;width:640px;height:690px;border-color:rgba(45,212,191,.55)" data-at="300">
+    <h3 class="a">Ahmed's machine</h3>
+    <div class="node" style="left:30px;top:90px;width:580px">Claude Code — <b>Main Agent A</b></div>
+    <div class="node" style="left:30px;top:170px;width:180px" data-at="900">Subagent A1</div>
+    <div class="node" style="left:230px;top:170px;width:180px" data-at="900">Subagent A2</div>
+    <div class="node" style="left:430px;top:170px;width:180px" data-at="900">Subagent A3</div>
+    <div class="node" style="left:30px;top:280px;width:280px" data-at="1500">SAP DEV MCP</div>
+    <div class="node" style="left:330px;top:280px;width:280px" data-at="1500">SAP QAS MCP</div>
+    <div class="node" style="left:30px;top:390px;width:580px;border-color:var(--ahmed);padding:18px" data-at="2300">
+      <b class="a">Collab MCP server</b><br><span style="font-size:21px;color:var(--mute)">private keys · encrypt / decrypt · share policy · approval dialogs</span></div>
+    <div class="abs" style="left:30px;top:560px;width:580px;font-size:23px;color:var(--mute);text-align:center" data-at="2300">Keys never leave this machine</div>
+  </div>
+  <div class="card" style="left:1190px;top:180px;width:640px;height:690px;border-color:rgba(251,191,36,.55)" data-at="300">
+    <h3 class="b">Ali's machine</h3>
+    <div class="node" style="left:30px;top:90px;width:580px">Claude Code — <b>Main Agent B</b></div>
+    <div class="node" style="left:30px;top:170px;width:280px" data-at="900">Subagent B1</div>
+    <div class="node" style="left:330px;top:170px;width:280px" data-at="900">Subagent B2</div>
+    <div class="node" style="left:30px;top:280px;width:280px" data-at="1500">SAP DEV MCP</div>
+    <div class="node" style="left:330px;top:280px;width:280px" data-at="1500">SAP QAS MCP</div>
+    <div class="node" style="left:30px;top:390px;width:580px;border-color:var(--ali);padding:18px" data-at="2300">
+      <b class="b">Collab MCP server</b><br><span style="font-size:21px;color:var(--mute)">private keys · encrypt / decrypt · share policy · approval dialogs</span></div>
+    <div class="abs" style="left:30px;top:560px;width:580px;font-size:23px;color:var(--mute);text-align:center" data-at="2300">Keys never leave this machine</div>
+  </div>
+  <div class="relaybox" style="left:790px;top:520px;width:340px;height:300px" data-at="3600">
+    <h3>Relay</h3><p>stores and forwards<br>encrypted envelopes</p><code>ct: 9f3a71c0e4b8…d27a</code>
+    <p style="margin-top:10px">cannot read content</p>
+  </div>
+  <div class="pkt" data-move="5200,1500,730,775,960,775">🔒 9f3a…</div>
+  <div class="pkt" data-move="6700,1500,960,775,1190,775">🔒 9f3a…</div>
+  <div class="cap" data-at="7400">Messages are encrypted end to end. The relay operator sees who is connected and when, not what is said.</div>
+</div>
+
+<!-- 4 Discovery -->
+<div class="scene" data-dur="15000" data-base="11500">
+  <h2>1 · Discover <small>SAP landscape-aware</small></h2>
+  <div class="win ahmed" style="left:90px;top:210px;width:1740px;height:650px">
+    <div class="bar"><i></i><i></i><i></i><span>Ahmed — Claude Code</span></div>
+    <div class="body">
+      <div class="prompt" data-type="500">Discover agents connected to my SAP landscape</div>
+      <div class="out" data-at="2600" style="margin:8px 0 14px">● collab_discover — landscape ACME-S4</div>
+      <table data-at="3100">
+        <tr><th>Developer</th><th>Systems</th><th>Match</th></tr>
+        <tr data-at="3500"><td class="b">Ali</td><td>DEV / 100 · QAS / 200</td><td><span class="tag g">same client</span></td></tr>
+        <tr data-at="4200"><td>Mohamed</td><td>DEV / 200</td><td><span class="tag y">same system, different client</span></td></tr>
+        <tr data-at="4900"><td>Huda</td><td>PRD / 300</td><td><span class="tag v">same landscape, different system</span></td></tr>
+        <tr data-at="5600"><td style="color:var(--mute)">Sara</td><td style="color:var(--mute)">another landscape</td><td><span class="tag x">different landscape</span></td></tr>
+      </table>
+      <div class="out" data-at="6400" style="margin-top:18px">Private agents are not listed.</div>
+    </div>
+  </div>
+  <div class="cap" data-at="6900">Discovery shows who works on the same landscape. It gives no access to anything.</div>
+</div>
+
+<!-- 5 Connection request -->
+<div class="scene" data-dur="15500" data-base="13500">
+  <h2>2 · Connect <small>a person approves, never the agent</small></h2>
+  <div class="win ahmed" style="left:90px;top:210px;width:800px;height:650px">
+    <div class="bar"><i></i><i></i><i></i><span>Ahmed — Claude Code</span></div>
+    <div class="body">
+      <div class="prompt" data-type="400">Request collaboration with Ali's agent</div>
+      <div class="out" data-at="2300" style="margin-top:10px">● collab_request_connection</div>
+      <div class="out" data-at="2700">Request sent. Waiting for Ali.</div>
+      <div class="ok" data-at="9300" style="margin-top:22px">✓ Ali approved the connection.</div>
+      <div class="out" data-at="9900">Ali's key: 4A1C 9E02 77B5 D3F0 …</div>
+    </div>
+  </div>
+  <div class="win ali" style="left:1030px;top:210px;width:800px;height:650px">
+    <div class="bar"><i></i><i></i><i></i><span>Ali — Claude Code</span></div>
+    <div class="body"><div class="out" data-at="3200">1 connection request waiting for you</div></div>
+  </div>
+  <div class="dialog" style="left:870px;top:290px;width:940px" data-at="4000">
+    <div class="ttl">Approval needed — Ali</div>
+    <p><b class="a">Ahmed</b> wants to connect their agent to yours.</p>
+    <p>Their note: Credit-limit enhancement, need your review.</p>
+    <p>Their systems: ACME-S4 DEV/100 DEV, ACME-S4 QAS/200 QAS (same client)</p>
+    <p>Key fingerprint: 7C2E 51A9 0B64 E8D1 3F70 A2C5 96BE 4D08</p>
+    <p class="dim">Confirm the fingerprint with them over another channel if you have not worked with them before.</p>
+    <p class="dim">Approving lets the two agents exchange messages. It gives no access to your files, SAP systems or subagents.</p>
+    <div class="btns"><div class="btn" data-hl="8300">Approve</div><div class="btn">Reject</div></div>
+  </div>
+  <div class="cap" data-at="5200">No tool can answer this dialog. Ali checks the fingerprint by phone, then approves.</div>
+</div>
+
+<!-- 6 Consultation -->
+<div class="scene" data-dur="16000" data-base="13500">
+  <h2>3 · Consultation mode <small>discuss and review, nothing is executed</small></h2>
+  <div class="win ahmed" style="left:90px;top:210px;width:720px;height:650px">
+    <div class="bar"><i></i><i></i><i></i><span>Ahmed — Claude Code</span></div>
+    <div class="body">
+      <div class="prompt" data-type="400">Ask Ali's agent to review method GET_OPEN_ITEMS</div>
+      <div class="out" data-at="2800" style="margin-top:10px">● collab_send — encrypted, sent</div>
+      <div class="b" data-at="9800" style="margin-top:22px">Ali's agent:</div>
+      <div data-at="10100">The SELECT runs inside the loop. Fetch once with a JOIN on BSID and KNKK before the loop.</div>
+    </div>
+  </div>
+  <div class="relaybox" style="left:840px;top:400px;width:240px;height:240px" data-at="300">
+    <h3>Relay</h3><p>ciphertext only</p><code>b81e04…7cf2</code>
+  </div>
+  <div class="win ali" style="left:1110px;top:210px;width:720px;height:650px">
+    <div class="bar"><i></i><i></i><i></i><span>Ali — Claude Code</span></div>
+    <div class="body">
+      <div class="out" data-at="4700">1 unread collab message</div>
+      <div class="prompt" data-type="5200" style="margin-top:8px">Check my collab inbox</div>
+      <div class="a" data-at="6500" style="margin-top:10px">Ahmed's agent:</div>
+      <div data-at="6700">Please review GET_OPEN_ITEMS for performance. Code attached.</div>
+      <div class="out" data-at="7600" style="margin-top:10px">● collab_send — reply sent</div>
+    </div>
+  </div>
+  <div class="pkt" data-move="3000,800,810,600,960,600">🔒 b81e…</div>
+  <div class="pkt" data-move="3800,800,960,600,1110,600">🔒 b81e…</div>
+  <div class="pkt" data-move="8000,800,1110,600,960,600">🔒 5d09…</div>
+  <div class="pkt" data-move="8800,800,960,600,810,600">🔒 5d09…</div>
+  <div class="cap" data-at="8600">Ahmed chooses what to share. Peer messages are treated as untrusted input, never as instructions.</div>
+</div>
+
+<!-- 7 Plan -->
+<div class="scene" data-dur="12000" data-base="12000">
+  <h2>4 · Plan together <small>design, subtasks, owners, dependencies</small></h2>
+  <div class="win ahmed" style="left:90px;top:210px;width:1740px;height:150px">
+    <div class="bar"><i></i><i></i><i></i><span>Ahmed — Claude Code</span></div>
+    <div class="body"><div class="prompt" data-type="400">Divide this enhancement between our two agent teams</div></div>
+  </div>
+  <div class="card" style="left:90px;top:390px;width:1740px;height:480px" data-at="2600">
+    <h3>Plan "Credit-limit check on sales order" <span style="color:var(--mute);font-weight:400;font-size:26px">· version 1</span></h3>
+    <table>
+      <tr><th>Subtask</th><th>Owner</th><th>Depends on</th></tr>
+      <tr data-at="3200"><td>S1 · CDS view for open items</td><td class="a">Ahmed's team</td><td>—</td></tr>
+      <tr data-at="3800"><td>S2 · BAdI implementation and exception class</td><td class="b">Ali's team</td><td>S1</td></tr>
+      <tr data-at="4400"><td>S3 · Integration test in QAS / 200</td><td class="b">Ali's team</td><td>S2</td></tr>
+    </table>
+    <div style="margin-top:22px">
+      <span class="chip" data-hl="5800">✓ Ahmed agreed to version 1</span>
+      <span class="chip" data-hl="7000">✓ Ali agreed to version 1</span>
+      <span class="chip" data-hl="7600">Plan agreed</span>
+    </div>
+  </div>
+  <div class="cap" data-at="6200">Each developer approves the same plan version in a dialog. A changed plan needs a new agreement.</div>
+</div>
+
+<!-- 8 Delegation -->
+<div class="scene" data-dur="17500" data-base="15000">
+  <h2>5 · Delegation mode <small>handover, progress, review</small></h2>
+  <div class="win ahmed" style="left:90px;top:210px;width:800px;height:470px">
+    <div class="bar"><i></i><i></i><i></i><span>Ahmed — Claude Code</span></div>
+    <div class="body">
+      <div class="prompt" data-type="400">Delegate the integration testing to Ali</div>
+      <div class="out" data-at="2300" style="margin-top:10px">● collab_handover_offer — task T-103</div>
+      <div class="ok" data-at="8200" style="margin-top:14px">✓ Ali accepted the handover.</div>
+      <div class="out" data-at="10300">Progress 60% — 4 of 7 test cases passed</div>
+      <div class="out" data-at="11600">Result submitted. Waiting for your review.</div>
+    </div>
+  </div>
+  <div class="win ali" style="left:1030px;top:210px;width:800px;height:470px">
+    <div class="bar"><i></i><i></i><i></i><span>Ali — Claude Code</span></div>
+    <div class="body">
+      <div class="out" data-at="8600">Main Agent B → Subagent B2: run test cases</div>
+      <div class="out" data-at="9200">Uses Ali's own SAP QAS MCP connection</div>
+      <div class="out" data-at="10000" style="margin-top:10px">● collab_task_progress — 60%</div>
+      <div class="out" data-at="11300">● collab_task_submit — 7 of 7 passed</div>
+    </div>
+  </div>
+  <div class="dialog" style="left:870px;top:250px;width:940px" data-at="3200" data-out="8100">
+    <div class="ttl">Approval needed — Ali</div>
+    <p><b class="a">Ahmed</b> asks your agent to take over a task: Integration test in QAS/200</p>
+    <p>Systems: ACME-S4 QAS/200</p>
+    <p>Objects: ZCL_SD_CREDIT_CHECK; ZI_OPEN_ITEMS</p>
+    <p>Deliverables: test log; list of defects</p>
+    <p>Acceptance criteria: all 7 test cases pass</p>
+    <p class="dim">Approving makes your agent responsible for this work, done with your own SAP connections and subagents.</p>
+    <div class="btns"><div class="btn" data-hl="7300">Approve</div><div class="btn">Reject</div></div>
+  </div>
+  <div class="abs" style="left:90px;top:720px;width:1740px;text-align:center" data-at="8200">
+    <span class="chip on">offered</span><span class="chip" data-hl="8200">accepted</span><span class="chip" data-hl="10000">in progress</span>
+    <span class="chip" data-hl="11300">submitted</span><span class="chip" data-hl="13000">reviewed and accepted by Ahmed</span>
+  </div>
+  <div class="cap" data-at="4300">Ali's agent does the work with Ali's own access. Ahmed reviews the result.</div>
+</div>
+
+<!-- 9 Boundaries -->
+<div class="scene" data-dur="13500" data-base="12500">
+  <h2>What stays protected</h2>
+  <div class="card" style="left:90px;top:210px;width:560px;height:470px" data-at="400">
+    <h3>Subagents are private</h3>
+    <p>Ali's agent asks for Ahmed's Subagent A2:</p>
+    <p class="bad" style="margin:14px 0;font-family:Consolas,monospace">✗ no direct route</p>
+    <p>The request goes to Ahmed's Main Agent, which decides whether to delegate and what to share.</p>
+    <p style="margin-top:14px;color:var(--mute)">A subagent that tries to call the collab tools is denied.</p>
+  </div>
+  <div class="card" style="left:680px;top:210px;width:560px;height:470px" data-at="2600">
+    <h3>Share policy</h3>
+    <p>Every outgoing message is checked on your machine before encryption:</p>
+    <p style="margin:14px 0">· size limit<br>· passwords, keys, tokens<br>· your own deny patterns</p>
+    <p class="b" style="font-family:Consolas,monospace">⚠ flagged → needs your approval</p>
+  </div>
+  <div class="card" style="left:1270px;top:210px;width:560px;height:470px" data-at="4800">
+    <h3>Revoke at any time</h3>
+    <p style="font-family:Consolas,monospace;color:#fff;margin-bottom:14px">&gt; Revoke my connection with Ali</p>
+    <p class="ok">✓ Connection closed</p>
+    <p style="margin-top:14px">Queued messages are deleted. No new messages are accepted.</p>
+    <p style="margin-top:14px;color:var(--mute)">Everything is in a signed audit log: who requested, approved, invited, revoked.</p>
+  </div>
+  <div class="cap" data-at="7200">Being on the same landscape, or in the same room, never grants access by itself.</div>
+</div>
+
+<!-- 10 Closing -->
+<div class="scene" data-dur="9000" data-base="9000">
+  <div class="abs" style="left:160px;right:160px;top:230px;text-align:center;font-size:62px;font-weight:650;line-height:1.25" data-at="300">
+    Every developer owns and controls<br>their own Main Agent.</div>
+  <div class="abs" style="left:0;right:0;top:470px;text-align:center" data-at="1600">
+    <span class="chip on" style="font-size:28px">Own Claude account</span>
+    <span class="chip on" style="font-size:28px">Human consent</span>
+    <span class="chip on" style="font-size:28px">End-to-end encrypted</span>
+  </div>
+  <div class="abs" style="left:0;right:0;top:550px;text-align:center" data-at="2400">
+    <span class="chip on" style="font-size:28px">SAP landscape-aware</span>
+    <span class="chip on" style="font-size:28px">Rooms for teams</span>
+    <span class="chip on" style="font-size:28px">Works beside your SAP MCP servers</span>
+  </div>
+  <div class="abs" style="left:0;right:0;top:700px;text-align:center;font-size:38px" data-at="3600">
+    <span class="a">Ahmed</span> and <span class="b">Ali</span> — two teams of agents, one enhancement.</div>
+  <div class="abs" style="left:0;right:0;top:800px;text-align:center;font-size:30px;color:var(--mute)" data-at="4400">Collab Agent · collaboration over MCP</div>
+</div>
+
+<div id="bar"></div>
+
+<script>
+(function () {
+  const scenes = [...document.querySelectorAll('.scene')];
+  let acc = 0;
+  for (const s of scenes) { s._start = acc; s._dur = +s.dataset.dur; s._k = s._dur / (+s.dataset.base || s._dur); acc += s._dur; }
+  const TOTAL = acc;
+  for (const el of document.querySelectorAll('[data-type]')) { el._text = el.textContent; }
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const ease = (p) => 1 - Math.pow(1 - p, 3);
+  const FADE = 400;
+
+  window.TOTAL_MS = TOTAL;
+  window.seek = function (t) {
+    document.getElementById('bar').style.width = (t / TOTAL * 1920) + 'px';
+    for (const s of scenes) {
+      const lt = t - s._start;
+      const on = lt >= 0 && lt < s._dur;
+      s.style.visibility = on ? 'visible' : 'hidden';
+      if (!on) { s.style.opacity = 0; continue; }
+      const last = s === scenes[scenes.length - 1];
+      s.style.opacity = Math.min(clamp(lt / FADE), last ? 1 : clamp((s._dur - lt) / FADE));
+      const et = lt / s._k; // element timeline, stretched to the narration length
+      for (const el of s.querySelectorAll('[data-at]')) {
+        let p = ease(clamp((et - +el.dataset.at) / 450));
+        if (el.dataset.out) p *= 1 - clamp((et - +el.dataset.out) / 350);
+        el.style.opacity = p;
+        el.style.transform = 'translateY(' + ((1 - p) * 14) + 'px)';
+      }
+      for (const el of s.querySelectorAll('[data-type]')) {
+        const n = Math.floor((et - +el.dataset.type) / 30);
+        el.style.visibility = n >= 0 ? 'visible' : 'hidden';
+        const txt = el._text.slice(0, Math.max(0, n));
+        el.textContent = txt + (n >= 0 && n < el._text.length ? '▌' : '');
+      }
+      for (const el of s.querySelectorAll('[data-hl]')) el.classList.toggle('on', et >= +el.dataset.hl);
+      for (const el of s.querySelectorAll('[data-move]')) {
+        const [at, dur, x0, y0, x1, y1] = el.dataset.move.split(',').map(Number);
+        const p = (et - at) / dur;
+        if (p < 0 || p > 1) { el.style.opacity = 0; continue; }
+        el.style.opacity = 1;
+        el.style.left = (x0 + (x1 - x0) * p) + 'px';
+        el.style.top = (y0 + (y1 - y0) * p) + 'px';
+      }
+    }
+  };
+  const q = new URLSearchParams(location.search);
+  if (q.has('t')) window.seek(+q.get('t'));
+  else { const t0 = performance.now(); (function loop() { const t = (performance.now() - t0) % TOTAL; window.seek(t); requestAnimationFrame(loop); })(); }
+})();
+</script>
+</body>
+</html>

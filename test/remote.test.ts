@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ahmed Haredy. Part of Collab Agent: https://github.com/AhmedHaredy1/collab-agent
 // End-to-end check against a relay that is already running somewhere (local Node relay,
 // `wrangler dev`, or the deployed Cloudflare Worker). Skipped unless both variables are set:
 //   COLLAB_REMOTE_RELAY=https://...  COLLAB_REMOTE_TOKEN=<operator token>  npm test

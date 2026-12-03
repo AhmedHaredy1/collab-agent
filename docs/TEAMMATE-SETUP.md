@@ -14,17 +14,17 @@ yours: nothing from them is uploaded.
 
 ## 1. Install
 
-From the package:
+From the repository:
 
 ```bash
-npm install -g ./collab-agent-0.1.0.tgz
+git clone https://github.com/AhmedHaredy1/collab-agent.git && cd collab-agent
+npm install && npm install -g .
 ```
 
-Or from the repository:
+Or from a package your host sent you:
 
 ```bash
-git clone <repository> && cd collab-agent
-npm install && npm install -g .
+npm install -g ./collab-agent-<version>.tgz
 ```
 
 Check: `collab-agent help`
@@ -43,26 +43,19 @@ You will each see the other's fingerprint in the approval dialog; if it differs,
 
 Run this inside the project folder where you want the collaboration tools:
 
-```powershell
-# PowerShell
-cd "C:\path\to\your\project"
-claude plugin marketplace add (Join-Path (npm root -g) 'collab-agent')
-claude plugin install collab-plugin@collab-local --scope local
-```
-
 ```bash
-# macOS / Linux
 cd /path/to/your/project
-claude plugin marketplace add "$(npm root -g)/collab-agent"
-claude plugin install collab-plugin@collab-local --scope local
+claude plugin marketplace add AhmedHaredy1/collab-agent
+claude plugin install collab-plugin@collab-agent --scope local
 ```
 
 After this, start `claude` as usual in that folder: the tools are there in every session,
 beside your other MCP servers. In other folders they are off. For another project, `cd` into
 it and run only the `install` line. For all projects, use `--scope user`.
 
-If the install fails, this works for a single session:
-`claude --plugin-dir "$(npm root -g)/collab-agent"`
+Working from your own clone or a modified copy? Add that folder instead of the GitHub name:
+`claude plugin marketplace add /path/to/collab-agent`. For a single session without
+installing: `claude --plugin-dir /path/to/collab-agent`.
 
 ## 4. First steps inside Claude Code
 

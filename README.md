@@ -32,6 +32,21 @@ developer sends a connection request and the other approves it.
 - Node.js 24 or newer
 - Claude Code 2.1.287 or newer (for the approval dialogs)
 
+## Install
+
+```bash
+# the collab-agent command (setup, enrolment, decisions in a terminal)
+git clone https://github.com/AhmedHaredy1/collab-agent.git && cd collab-agent
+npm install && npm install -g .
+
+# the Claude Code plugin, inside the project folder where you want it
+claude plugin marketplace add AhmedHaredy1/collab-agent
+claude plugin install collab-plugin@collab-agent --scope local
+```
+
+Then enrol and take the first steps: [`docs/TEAMMATE-SETUP.md`](docs/TEAMMATE-SETUP.md).
+You need a relay to enrol on: your team's, or your own ([`docs/HOSTING.md`](docs/HOSTING.md)).
+
 ## Build and test
 
 ```bash

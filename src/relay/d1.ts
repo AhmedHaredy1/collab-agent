@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Ahmed Haredy. Part of Collab Agent: https://github.com/AhmedHaredy1/collab-agent
+
 import type { D1Database } from '@cloudflare/workers-types';
 import type { SqlDriver } from './db.js';
 
